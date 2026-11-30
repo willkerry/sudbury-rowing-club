@@ -68,12 +68,12 @@ const PaginationPrevious = ({
 }: React.ComponentProps<typeof PaginationLink>) => (
   <PaginationLink
     aria-label="Go to previous page"
-    className={cn("gap-1 pl-2.5", className)}
+    className={cn("w-10 gap-1 px-0 sm:w-auto sm:pr-4 sm:pl-2.5", className)}
     size="default"
     {...props}
   >
-    <IconChevronLeft className="h-4 w-4" />
-    <span>Previous</span>
+    <IconChevronLeft aria-hidden className="h-4 w-4" />
+    <span className="hidden sm:inline">Previous</span>
   </PaginationLink>
 );
 PaginationPrevious.displayName = "PaginationPrevious";
@@ -84,12 +84,12 @@ const PaginationNext = ({
 }: React.ComponentProps<typeof PaginationLink>) => (
   <PaginationLink
     aria-label="Go to next page"
-    className={cn("gap-1 pr-2.5", className)}
+    className={cn("w-10 gap-1 px-0 sm:w-auto sm:pr-2.5 sm:pl-4", className)}
     size="default"
     {...props}
   >
-    <span>Next</span>
-    <IconChevronRight className="h-4 w-4" />
+    <span className="hidden sm:inline">Next</span>
+    <IconChevronRight aria-hidden className="h-4 w-4" />
   </PaginationLink>
 );
 PaginationNext.displayName = "PaginationNext";
@@ -100,7 +100,7 @@ const PaginationEllipsis = ({
 }: React.ComponentProps<"span">) => (
   <span
     aria-hidden
-    className={cn("flex h-9 w-9 items-center justify-center", className)}
+    className={cn("flex h-9 w-6 items-center justify-center sm:w-9", className)}
     {...props}
   >
     <IconDots className="h-4 w-4" />

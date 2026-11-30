@@ -169,7 +169,7 @@ const Post = async ({ params }: NewsPageParamObject) => {
         </Link>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid gap-4 md:grid-cols-3">
         {relatedArticles.map((hit) => (
           <PostPreview key={hit._id} post={hit} />
         ))}

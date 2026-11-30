@@ -16,14 +16,16 @@ const maptilerProvider = maptiler(
 );
 
 export const LocationMap = ({ defaultCenter, markers }: LocationMapProps) => (
-  <div className="flex w-full touch-manipulation">
+  <div className="flex h-80 w-full touch-manipulation md:h-[565px]">
     <PigeonMap
       attribution={false}
       defaultCenter={defaultCenter}
       defaultZoom={14}
       dprs={[1, 2]}
-      height={565}
+      // The default text picks ⌘ or ctrl from navigator, which breaks hydration
+      metaWheelZoomWarning=""
       provider={maptilerProvider}
+      twoFingerDrag
     >
       {markers.map((marker) => (
         <Marker key={String(marker.anchor)} {...marker} />

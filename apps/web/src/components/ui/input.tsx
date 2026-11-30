@@ -12,7 +12,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export const inputVariants = cva(
   [
-    "peer flex h-10 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+    "peer flex h-10 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-base ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm",
     "data-[error=true]:border-2 data-[error=true]:border-red-600 data-[error=true]:bg-red-50",
   ],
   {
@@ -22,7 +22,7 @@ export const inputVariants = cva(
       },
       size: {
         lg: "h-12 text-base",
-        md: "h-10 text-sm",
+        md: "h-10 text-base sm:text-sm",
         sm: "h-8 text-xs",
       },
     },

@@ -66,11 +66,12 @@ export const Player = () => {
       {playerState !== "idle" && (
         <video
           autoPlay
-          className="aspect-w-16 absolute inset-0 z-0 w-full aspect-h-9"
+          className="absolute inset-0 z-0 size-full object-cover"
           loop
           muted
           onEnded={setIdle}
           onPlaying={setPlaying}
+          playsInline
           ref={ref}
         >
           <source
