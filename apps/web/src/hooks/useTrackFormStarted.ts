@@ -1,5 +1,5 @@
-import { usePostHog } from "posthog-js/react";
 import { useRef } from "react";
+import { analytics } from "@/lib/analytics";
 
 /**
  * Returns a callback that tracks when a user first interacts with a form.
@@ -13,13 +13,12 @@ import { useRef } from "react";
  * Abandonment = started events without corresponding submitted events.
  */
 export const useTrackFormStarted = (formName: string) => {
-  const posthog = usePostHog();
   const hasTracked = useRef(false);
 
   return () => {
     if (hasTracked.current) return;
 
     hasTracked.current = true;
-    posthog.capture(`${formName}_started`);
+    analytics.capture(`${formName}_started`);
   };
 };

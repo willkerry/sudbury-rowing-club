@@ -1,9 +1,9 @@
 "use client";
 
 import { type QueryStatus, useQuery } from "@tanstack/react-query";
-import { usePostHog } from "posthog-js/react";
 import { useEffect, useState } from "react";
 import { Label } from "@/components/stour/label";
+import { analytics } from "@/lib/analytics";
 import type { RiverReadings } from "@/lib/river-level";
 import { formatAgo, formatWhen } from "@/lib/safety-times";
 import { useTRPC, useTRPCClient } from "@/lib/trpc/client";
@@ -86,7 +86,6 @@ const SafetyDescription = ({
 export const SafetyComponent = () => {
   const trpc = useTRPC();
   const trpcClient = useTRPCClient();
-  const posthog = usePostHog();
   const now = useNow();
 
   const { data, status } = useQuery({
@@ -100,7 +99,7 @@ export const SafetyComponent = () => {
           signal,
         });
 
-        posthog.capture("safety_api_response", {
+        analytics.capture("safety_api_response", {
           load_duration_ms: getLoadDurationMs(),
           has_partial_errors: (response.errors?.length ?? 0) > 0,
           status: response.status,
@@ -109,7 +108,7 @@ export const SafetyComponent = () => {
 
         return response;
       } catch (error) {
-        posthog.capture("safety_api_request_failed", {
+        analytics.capture("safety_api_request_failed", {
           error_message: error instanceof Error ? error.message : undefined,
           load_duration_ms: getLoadDurationMs(),
         });

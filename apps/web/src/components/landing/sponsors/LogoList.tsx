@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import Image, { type StaticImageData } from "next/image";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useIsClient } from "@/hooks/useIsClient";
 import { useShuffledArray } from "@/hooks/useShuffledArray";
@@ -22,6 +21,29 @@ const getLogoDimensions = (logo: StaticImageData) => {
 
 const useLogoDimensions = (logo: StaticImageData) =>
   useMemo(() => getLogoDimensions(logo), [logo]);
+
+const useInViewOnce = <T extends Element>() => {
+  const [element, setElement] = useState<T | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setInView(true);
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [element]);
+
+  return [setElement, inView] as const;
+};
 
 const LogoListItem = ({ logo: { logo, ...rest } }: { logo: SponsorLogo }) => {
   const { width, height } = useLogoDimensions(logo);
@@ -54,7 +76,7 @@ export const LogoList = ({
 }) => {
   const isClient = useIsClient();
   const maybeShuffledLogos = useShuffledArray(logos, shuffle);
-  const reduceMotion = useReducedMotion();
+  const [listRef, inView] = useInViewOnce<HTMLDivElement>();
 
   const containerClassName = cn(
     "flex flex-wrap items-center justify-center gap-10",
@@ -73,21 +95,18 @@ export const LogoList = ({
     );
 
   return (
-    <div className={containerClassName}>
+    <div className={containerClassName} ref={listRef}>
       {maybeShuffledLogos?.map((logo, index) => (
-        <motion.div
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
+        <div
+          className={cn(
+            "transition-[opacity,translate] duration-400 ease-out-strong",
+            inView ? "opacity-100" : "opacity-0 motion-safe:translate-y-1.5",
+          )}
           key={logo.logo.src}
-          transition={{
-            delay: Math.min(index, 6) * 0.08,
-            duration: 0.4,
-            ease: [0.25, 1, 0.5, 1],
-          }}
-          viewport={{ margin: "0px 0px -10% 0px", once: true }}
-          whileInView={{ opacity: 1, y: 0 }}
+          style={{ transitionDelay: `${Math.min(index, 6) * 80}ms` }}
         >
           <LogoListItem logo={logo} />
-        </motion.div>
+        </div>
       ))}
     </div>
   );

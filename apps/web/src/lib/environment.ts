@@ -1,5 +1,7 @@
 import type React from "react";
-import { env } from "@/env";
+import type { env } from "@/env";
+
+type AppEnv = NonNullable<typeof env.NEXT_PUBLIC_APP_ENV> | typeof env.NODE_ENV;
 
 export const whenEnv = <ReturnType>({
   ifPreview,
@@ -10,7 +12,9 @@ export const whenEnv = <ReturnType>({
   ifProd: () => ReturnType;
   ifDev: () => ReturnType;
 }) => {
-  const normalizedEnv = env.NEXT_PUBLIC_APP_ENV ?? env.NODE_ENV;
+  // Not @/env: it pulls zod into the client bundle, and the build already validates these
+  const normalizedEnv = (process.env.NEXT_PUBLIC_APP_ENV ??
+    process.env.NODE_ENV) as AppEnv;
 
   switch (normalizedEnv) {
     case "preview":

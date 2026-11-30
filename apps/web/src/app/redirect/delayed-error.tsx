@@ -2,13 +2,13 @@
 
 import { IconHome } from "@tabler/icons-react";
 import Link from "next/link";
-import { usePostHog } from "posthog-js/react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/layouts/container";
 import { PageHeader } from "@/components/stour/hero/page-header";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { analytics } from "@/lib/analytics";
 import type { SignedUrlErrorCode } from "@/lib/signed-url-errors";
 
 type DelayedErrorProps = {
@@ -29,12 +29,11 @@ export const DelayedError = ({
   referrer,
 }: DelayedErrorProps) => {
   const [showError, setShowError] = useState(false);
-  const posthog = usePostHog();
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowError(true);
-      posthog.capture("redirect_error", {
+      analytics.capture("redirect_error", {
         errorCode,
         errorMessage,
         badUrl,
@@ -43,7 +42,7 @@ export const DelayedError = ({
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [delay, posthog, errorCode, errorMessage, badUrl, referrer]);
+  }, [delay, errorCode, errorMessage, badUrl, referrer]);
 
   if (!showError) return <>{loadingState}</>;
 

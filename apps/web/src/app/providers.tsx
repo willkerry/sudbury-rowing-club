@@ -10,13 +10,10 @@ import {
 import { parse, stringify } from "devalue";
 import dynamic from "next/dynamic";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import posthog from "posthog-js";
-import { PostHogProvider } from "posthog-js/react";
 import { useState } from "react";
 import { DialogProvider, useInitializeDialog } from "@/components/ui/dialog";
 import { Toaster } from "@/components/ui/sonner";
-import { env } from "@/env";
-import { HOSTNAME } from "@/lib/constants";
+import { loadAnalytics } from "@/lib/analytics";
 import { WhenDev, whenEnv } from "@/lib/environment";
 import { TRPCProvider } from "@/lib/trpc/client";
 import type { AppRouter } from "@/lib/trpc/router";
@@ -26,14 +23,7 @@ if (typeof window !== "undefined") {
   whenEnv({
     ifDev: () => undefined,
     ifPreview: () => undefined,
-    ifProd: () => {
-      posthog.init(env.NEXT_PUBLIC_POSTHOG_KEY, {
-        __add_tracing_headers: [HOSTNAME],
-        api_host: env.NEXT_PUBLIC_POSTHOG_HOST,
-        persistence: "localStorage",
-        person_profiles: "identified_only",
-      });
-    },
+    ifProd: loadAnalytics,
   });
 }
 
@@ -81,24 +71,22 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <PostHogProvider client={posthog}>
-      <QueryClientProvider client={queryClient}>
-        <TRPCProvider queryClient={queryClient} trpcClient={trpcClient}>
-          <NuqsAdapter>
-            <DialogProvider>
-              {children}
+    <QueryClientProvider client={queryClient}>
+      <TRPCProvider queryClient={queryClient} trpcClient={trpcClient}>
+        <NuqsAdapter>
+          <DialogProvider>
+            {children}
 
-              <WhenDev>
-                <ReactQueryDevtools initialIsOpen={false} />
-              </WhenDev>
+            <WhenDev>
+              <ReactQueryDevtools initialIsOpen={false} />
+            </WhenDev>
 
-              <DialogInitializer />
-            </DialogProvider>
+            <DialogInitializer />
+          </DialogProvider>
 
-            <Toaster />
-          </NuqsAdapter>
-        </TRPCProvider>
-      </QueryClientProvider>
-    </PostHogProvider>
+          <Toaster />
+        </NuqsAdapter>
+      </TRPCProvider>
+    </QueryClientProvider>
   );
 }

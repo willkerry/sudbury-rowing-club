@@ -3,7 +3,6 @@
 import { IconHome, IconRotate } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePostHog } from "posthog-js/react";
 import { useEffect } from "react";
 import TroubleAtTMill from "@/assets/error/trouble-at-tmill.jpg";
 import { Container } from "@/components/layouts/container";
@@ -11,6 +10,7 @@ import { SiteSearch } from "@/components/search";
 import { PageHeader } from "@/components/stour/hero/page-header";
 import { Button } from "@/components/ui/button";
 import { ErrorMessage } from "@/components/ui/error";
+import { analytics } from "@/lib/analytics";
 import { WhenDev } from "@/lib/environment";
 
 type ErrorProps = {
@@ -19,11 +19,9 @@ type ErrorProps = {
 };
 
 export default function RootError({ error, reset }: ErrorProps) {
-  const posthog = usePostHog();
-
   useEffect(() => {
-    posthog.captureException(error);
-  }, [posthog, error]);
+    analytics.captureException(error);
+  }, [error]);
 
   return (
     <>

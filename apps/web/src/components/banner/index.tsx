@@ -12,8 +12,8 @@ import Link, { type LinkProps } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/layouts/container";
-import { Text } from "@/components/stour/text";
 import { DateFormatter } from "@/components/utils/date-formatter";
+import { PortableText } from "@/lib/portable-text";
 import { useTRPC } from "@/lib/trpc/client";
 import type { Notice } from "@/lib/trpc/routers/content";
 import { cn } from "@/lib/utils";
@@ -171,7 +171,12 @@ export const Banner = () => {
       {!data.link && (
         <Collapsible.Panel className="absolute z-40 w-full overflow-hidden bg-gray-50 shadow-sm transition-all duration-500">
           <Container>
-            <Text className="py-4" portableText={data?.text} size="small" />
+            {data.text && (
+              <PortableText
+                value={data.text}
+                wrapperProps={{ className: "prose prose-sm py-4" }}
+              />
+            )}
 
             {data.date && (
               <div className="mb-4 text-xs font-medium text-gray-700">

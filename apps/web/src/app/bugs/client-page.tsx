@@ -5,7 +5,6 @@ import { useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import { TRPCClientError } from "@trpc/client";
 import { useQueryState } from "nuqs";
-import { usePostHog } from "posthog-js/react";
 import { BugReportSchema } from "@/app/bugs/BugReportSchema";
 import Center from "@/components/stour/center";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -14,6 +13,7 @@ import { ErrorMessage } from "@/components/ui/error";
 import { Input } from "@/components/ui/input";
 import { TextArea } from "@/components/ui/textarea";
 import { useTrackFormStarted } from "@/hooks/useTrackFormStarted";
+import { analytics } from "@/lib/analytics";
 import { getErrorMessage, withServerValidation } from "@/lib/form";
 import { scrollToSelector } from "@/lib/scrollToSelector";
 import { useTRPC } from "@/lib/trpc/client";
@@ -36,19 +36,17 @@ export const BugsClientSide = () => {
   const trpc = useTRPC();
   const [message] = useQueryState("message");
 
-  const posthog = usePostHog();
-
   const { mutateAsync, error, data, status } = useMutation(
     trpc.comms.bug.mutationOptions({
       onError: (error) => {
         if (error instanceof TRPCClientError && error.data?.zodError) return;
 
-        posthog.capture("bug_report_api_error", {
+        analytics.capture("bug_report_api_error", {
           error_message: error.message,
         });
       },
-      onMutate: () => posthog.capture("bug_report_submitted"),
-      onSuccess: () => posthog.capture("bug_report_success"),
+      onMutate: () => analytics.capture("bug_report_submitted"),
+      onSuccess: () => analytics.capture("bug_report_success"),
     }),
   );
 
@@ -74,7 +72,7 @@ export const BugsClientSide = () => {
           .map(([field, meta]) => [field, meta.errors.map(getErrorMessage)]),
       );
 
-      posthog.capture("bug_report_validation_error", {
+      analytics.capture("bug_report_validation_error", {
         error_details: fieldErrors,
         fields_with_errors: Object.keys(fieldErrors),
       });

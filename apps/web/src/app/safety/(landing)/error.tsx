@@ -1,11 +1,11 @@
 "use client";
 
 import { IconRotate } from "@tabler/icons-react";
-import { usePostHog } from "posthog-js/react";
 import { useEffect } from "react";
 import Center from "@/components/stour/center";
 import { Button } from "@/components/ui/button";
 import { ErrorMessage } from "@/components/ui/error";
+import { analytics } from "@/lib/analytics";
 
 type ErrorProps = {
   error: Error & { digest?: string };
@@ -13,11 +13,9 @@ type ErrorProps = {
 };
 
 export default function SafetyError({ error, reset }: ErrorProps) {
-  const posthog = usePostHog();
-
   useEffect(() => {
-    posthog.captureException(error);
-  }, [posthog, error]);
+    analytics.captureException(error);
+  }, [error]);
 
   return (
     <Center className="my-40 flex-col gap-6">

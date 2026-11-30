@@ -6,7 +6,6 @@ import type { OfficerResponse } from "@sudburyrc/api";
 import { useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import { TRPCClientError } from "@trpc/client";
-import { usePostHog } from "posthog-js/react";
 import { shake } from "radashi";
 // import { toast } from "sonner";
 import { DisabledOverlay } from "@/components/contact/views/disabledOverlay";
@@ -19,6 +18,7 @@ import { Select } from "@/components/ui/select";
 import { TextArea } from "@/components/ui/textarea";
 // import { env } from "@/env";
 import { useTrackFormStarted } from "@/hooks/useTrackFormStarted";
+import { analytics } from "@/lib/analytics";
 import { getErrorMessage, withServerValidation } from "@/lib/form";
 import { scrollToSelector } from "@/lib/scrollToSelector";
 import { useTRPC } from "@/lib/trpc/client";
@@ -42,20 +42,20 @@ export const ContactForm = ({ disabled, contacts, initialValues }: Props) => {
 
   const recipientWasProvided = !!initialValues.to;
 
-  const posthog = usePostHog();
-
   const { mutateAsync, status, error, data } = useMutation(
     trpc.comms.send.mutationOptions({
       onError: (error) => {
         if (error instanceof TRPCClientError && error.data?.zodError) return;
 
-        posthog.capture("contact_form_api_error", {
+        analytics.capture("contact_form_api_error", {
           error_message: error.message,
         });
       },
-      onMutate: () => posthog.capture("contact_form_submitted"),
+      onMutate: () => analytics.capture("contact_form_submitted"),
       onSuccess: (data) =>
-        posthog.capture("contact_form_success", { message_id: data.messageId }),
+        analytics.capture("contact_form_success", {
+          message_id: data.messageId,
+        }),
     }),
   );
 
@@ -82,7 +82,7 @@ export const ContactForm = ({ disabled, contacts, initialValues }: Props) => {
           .map(([field, meta]) => [field, meta.errors.map(getErrorMessage)]),
       );
 
-      posthog.capture("contact_form_validation_error", {
+      analytics.capture("contact_form_validation_error", {
         error_details: fieldErrors,
         fields_with_errors: Object.keys(fieldErrors),
       });
@@ -220,7 +220,7 @@ export const ContactForm = ({ disabled, contacts, initialValues }: Props) => {
       {/* <Turnstile
         className="col-span-2"
         onError={(error) => {
-          posthog.capture("turnstile_error", {
+          analytics.capture("turnstile_error", {
             error_message: error,
           });
           toast.error(

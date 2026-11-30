@@ -2,11 +2,11 @@
 
 import { IconHome, IconRotate } from "@tabler/icons-react";
 import "../styles/index.css";
-import posthog from "posthog-js";
 import { useEffect } from "react";
 import { Container } from "@/components/layouts/container";
 import { Button } from "@/components/ui/button";
 import { ErrorMessage } from "@/components/ui/error";
+import { analytics } from "@/lib/analytics";
 
 type ErrorProps = {
   error: Error & { digest?: string };
@@ -16,11 +16,11 @@ type ErrorProps = {
 /**
  * Replaces the root layout when it, or the root error boundary, throws. Nothing
  * from `layout.tsx` or `providers.tsx` is mounted here, so this must render its
- * own document and talk to PostHog directly.
+ * own document.
  */
 export default function GlobalError({ error, reset }: ErrorProps) {
   useEffect(() => {
-    if (posthog.__loaded) posthog.captureException(error);
+    analytics.captureException(error);
   }, [error]);
 
   return (
