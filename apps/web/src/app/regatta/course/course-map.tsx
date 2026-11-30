@@ -18,6 +18,7 @@ export const CourseMap = ({
     blurDataURL={lqip}
     height={982 / aspectRatio}
     placeholder="blur"
+    sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
     width={982}
   />
 );

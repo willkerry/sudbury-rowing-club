@@ -29,6 +29,7 @@ export const RegattaHeroImage = ({
         blurDataURL={blurDataURL}
         height={imageHeight}
         placeholder="blur"
+        sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
         width={imageWidth}
       />
       <div className="absolute top-0 left-0 h-full w-full bg-linear-to-tr from-black via-transparent to-transparent" />

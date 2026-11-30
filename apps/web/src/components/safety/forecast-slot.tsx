@@ -83,7 +83,7 @@ export const ForecastSlotColumn = ({
 
         {warnings.length > 0 && (
           <Popover>
-            <PopoverTrigger className="-m-1.5 rounded-sm p-1.5 transition-transform duration-100 ease-out focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-hidden active:scale-90">
+            <PopoverTrigger className="-m-2.5 rounded-sm p-2.5 transition-transform duration-100 ease-out focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-hidden active:scale-90">
               <IconAlertTriangle
                 aria-hidden
                 className="size-3 text-amber-600"

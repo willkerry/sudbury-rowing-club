@@ -87,10 +87,10 @@ export const Player = () => {
       )}
 
       <Button
-        className="absolute right-3 bottom-3 z-10 text-white"
+        className="absolute right-1 bottom-1 z-10 text-white"
         disabled={playerState === "loading"}
         onClick={handleClick}
-        size="xs"
+        size="icon"
         type="button"
         variant="link"
       >

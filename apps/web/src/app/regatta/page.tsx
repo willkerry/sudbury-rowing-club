@@ -176,7 +176,7 @@ const RegattaPage = async () => {
           title={landingPage.heroImage.heading}
         />
       </Container>
-      <Container className="my-24 max-w-prose">
+      <Container className="my-12 max-w-prose sm:my-24">
         <Text portableText={landingPage.description || []} />
         <div className="h-5" />
 

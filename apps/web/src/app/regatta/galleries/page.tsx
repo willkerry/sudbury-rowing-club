@@ -74,16 +74,18 @@ const Photography = async () => {
                     })}
                   </td>
 
-                  <td className="flex gap-6">
-                    {galleries.map(({ url, name, _key }) => {
-                      if (!url) return null;
+                  <td>
+                    <div className="flex flex-wrap gap-x-6 gap-y-1">
+                      {galleries.map(({ url, name, _key }) => {
+                        if (!url) return null;
 
-                      return (
-                        <Link external href={url} key={_key}>
-                          {name}
-                        </Link>
-                      );
-                    })}
+                        return (
+                          <Link external href={url} key={_key}>
+                            {name}
+                          </Link>
+                        );
+                      })}
+                    </div>
                   </td>
                 </tr>
               ))}

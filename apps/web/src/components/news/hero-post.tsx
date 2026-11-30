@@ -26,7 +26,7 @@ export const HeroPost = ({ post }: { post: ArticleSummary }) => (
     <div className="m-3 flex flex-col place-content-between md:my-6 md:mr-8">
       <p
         className={cn(
-          "mb-10 text-gray-500 transition duration-200 group-hover:text-blue-300 md:mb-0",
+          "order-last mt-2 text-gray-500 transition duration-200 group-hover:text-blue-300 md:order-none md:mt-0",
           !post.excerpt && "hidden md:block",
           post.isSyntheticExcerpt && "line-clamp-4",
         )}

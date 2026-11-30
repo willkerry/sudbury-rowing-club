@@ -59,28 +59,30 @@ export const Events = ({ data }: { data: Event[] }) => (
 );
 
 export const CompactEvents = ({ data }: { data: Event[] }) => (
-  <table>
-    <thead>
-      <tr>
-        <th>Event</th>
-        <th>Categories</th>
-        <th>Boat Classes</th>
-        <th>Prizes</th>
-      </tr>
-    </thead>
-    <tbody>
-      {data.map((item) => (
-        <tr key={item._key}>
-          <td className="font-bold">{item.course}</td>
-          <td>{item.categories}</td>
-          <td>
-            {item.boatClasses.map((w, index) => (
-              <span key={w}>{(index ? ", " : "") + w}</span>
-            ))}
-          </td>
-          <td>{item.prizes}</td>
+  <div className="overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Categories</th>
+          <th>Boat Classes</th>
+          <th>Prizes</th>
         </tr>
-      ))}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {data.map((item) => (
+          <tr key={item._key}>
+            <td className="font-bold">{item.course}</td>
+            <td>{item.categories}</td>
+            <td>
+              {item.boatClasses.map((w, index) => (
+                <span key={w}>{(index ? ", " : "") + w}</span>
+              ))}
+            </td>
+            <td>{item.prizes}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 );

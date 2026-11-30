@@ -8,7 +8,7 @@ type Props = {
 };
 
 export const L2RStages = ({ stages }: Props) => (
-  <div className="mt-24">
+  <div className="mt-16 sm:mt-24">
     <Label as="h3" className="mb-6 ml-8 text-green-600 md:ml-0">
       How it works
     </Label>

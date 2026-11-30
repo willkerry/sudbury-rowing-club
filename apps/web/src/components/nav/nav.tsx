@@ -18,7 +18,7 @@ import { NavLogo } from "./nav-logo";
 export const Nav = () => (
   <Dialog.Root>
     <div className="bg-white text-gray-900">
-      <div className="xs:py-4 mx-auto flex max-w-4xl items-center justify-between px-4! py-3 md:py-6">
+      <div className="mx-auto flex max-w-4xl items-center justify-between px-4! py-3 md:py-6">
         <NavLogo />
         <MobileMenuButton />
 
@@ -46,7 +46,8 @@ export const Nav = () => (
     </div>
 
     <Dialog.Portal>
-      <Dialog.Popup className="fixed inset-x-0 top-0 z-50 max-h-dvh origin-top-right overflow-y-auto p-2 transition-[opacity,scale] duration-200 ease-out-strong data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100 sm:hidden">
+      <Dialog.Backdrop className="fixed inset-0 z-50 bg-gray-950/20 transition-opacity duration-200 ease-out-strong data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0 sm:hidden" />
+      <Dialog.Popup className="fixed inset-x-0 top-0 z-50 max-h-dvh origin-top-right overflow-y-auto overscroll-contain p-2 transition-[opacity,scale] duration-200 ease-out-strong data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100 sm:hidden">
         <Dialog.Title className="sr-only">Menu</Dialog.Title>
         <div className="relative divide-y rounded-sm bg-white shadow-lg">
           {navigationGroups.map(({ title, items, compact }) => (

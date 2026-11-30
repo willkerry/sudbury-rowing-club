@@ -1,6 +1,6 @@
 import type { SerializableTOC } from "@fumadocs/content-collections/configuration";
 import { smartQuotes } from "@sudburyrc/helpers";
-import { IconAlignLeft } from "@tabler/icons-react";
+import { IconAlignLeft, IconChevronDown } from "@tabler/icons-react";
 import type { MDXContent as MDXContentType } from "mdx/types";
 import { Container } from "@/components/layouts/container";
 import { DocPageHeader } from "@/components/layouts/docPage/DocPageHeader";
@@ -34,6 +34,23 @@ export const DocPage = ({
     <Container className="relative flex justify-between">
       <Text className="my-12">
         <DocPageHeader description={smartDescription} title={smartTitle} />
+
+        {toc.length > 0 && (
+          <details className="not-prose group mb-8 rounded-sm border border-gray-200 lg:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-medium text-gray-700 [&::-webkit-details-marker]:hidden">
+              <IconAlignLeft
+                aria-hidden
+                className="w-3 stroke-current stroke-3"
+              />
+              On this page
+              <IconChevronDown
+                aria-hidden
+                className="ml-auto size-4 text-gray-400 transition-transform duration-200 ease-out-strong group-open:rotate-180 motion-reduce:transition-none"
+              />
+            </summary>
+            <TableOfContents className="px-4 pb-3" toc={toc} />
+          </details>
+        )}
 
         {prenotes && <DocPagePrePostNote notes={prenotes} />}
 

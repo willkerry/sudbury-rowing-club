@@ -20,6 +20,7 @@ const PostHeaderImage = ({
   lqip: string;
   width: number;
   height: number;
+  sizes: string;
 }) => (
   <Image
     {...useSanityImageProps(id, {
@@ -64,6 +65,7 @@ const PortraitOrLandscapeImage = ({
         height={height}
         id={featuredImage._id}
         lqip={featuredImage.lqip}
+        sizes={`(min-width: ${width + 32}px) ${width}px, calc(100vw - 32px)`}
         width={width}
       />
     </LightBoxTrigger>
@@ -77,7 +79,7 @@ export const PostHeader = ({ title, date, featuredImage }: Props) => {
         alt={featuredImage.alt || featuredImage.caption || title}
         aspectRatio={featuredImage.aspectRatio}
         lqip={featuredImage.lqip}
-        src={urlFor(featuredImage._id).url()}
+        src={urlFor(featuredImage._id).width(2048).fit("max").url()}
       >
         <PostTitle center date={date} title={title} />
         <div className="mb-8 sm:mx-0 md:mb-16">
@@ -107,7 +109,7 @@ export const PostHeader = ({ title, date, featuredImage }: Props) => {
         alt={featuredImage.alt || featuredImage.caption || title}
         aspectRatio={featuredImage.aspectRatio}
         lqip={featuredImage.lqip}
-        src={urlFor(featuredImage._id).url()}
+        src={urlFor(featuredImage._id).width(2048).fit("max").url()}
       >
         <div className="mx-auto mb-8 max-w-3xl flex-row items-center gap-8 sm:flex md:mb-16">
           <PostTitle date={date} title={title} />

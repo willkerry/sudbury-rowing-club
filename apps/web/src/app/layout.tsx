@@ -1,4 +1,3 @@
-import { blue } from "@sudburyrc/blue";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource-variable/source-serif-4/opsz-italic.css";
@@ -66,10 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { color: "#fff", media: "(prefers-color-scheme: light)" },
-    { color: blue[950], media: "(prefers-color-scheme: dark)" },
-  ],
+  themeColor: "#fff",
 };
 
 export default function RootLayout({
@@ -85,7 +81,7 @@ export default function RootLayout({
             <Banner />
             <Nav />
 
-            <div className="min-h-screen">{children}</div>
+            <div className="min-h-svh">{children}</div>
 
             <Footer />
           </main>

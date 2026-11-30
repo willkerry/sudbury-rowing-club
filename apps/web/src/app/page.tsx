@@ -70,10 +70,10 @@ const Home = async () => {
         <LandingCTA introId={introId} />
       </Container>
 
-      <Container className="my-16">
-        <div className="mx-auto my-16">
+      <Container className="my-10 sm:my-16">
+        <div className="mx-auto my-10 sm:my-16">
           <Text
-            className="mx-auto my-16"
+            className="mx-auto my-10 sm:my-16"
             id={introId}
             portableText={description}
           />
@@ -82,12 +82,12 @@ const Home = async () => {
           <Affiliates />
         </div>
 
-        <Sponsors className="mb-24" heading="Sponsored by" />
+        <Sponsors className="mb-16 sm:mb-24" heading="Sponsored by" />
       </Container>
 
       <Gallery images={images} />
 
-      <Container className="my-32">
+      <Container className="my-16 sm:my-32">
         <h2>
           <Label>Latest News</Label>
         </h2>

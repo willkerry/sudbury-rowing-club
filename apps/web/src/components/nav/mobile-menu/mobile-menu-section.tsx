@@ -33,7 +33,7 @@ const SectionWrapper = ({
     <nav
       className={cn(
         "grid grid-cols-2 gap-x-6 sm:grid-cols-3",
-        compact ? "gap-y-1" : "gap-y-4",
+        compact ? "gap-y-3" : "gap-y-4",
       )}
     >
       {children}
@@ -84,7 +84,7 @@ export const MobileMenuSection = ({
 
       return (
         <Dialog.Close
-          className="-m-2 flex items-center rounded-md p-2 hover:bg-gray-100"
+          className="-mx-2 -my-1.5 flex items-center rounded-md px-2 py-1.5 hover:bg-gray-100"
           key={item.name}
           nativeButton={false}
           render={<Link href={item.href} />}

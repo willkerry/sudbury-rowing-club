@@ -16,7 +16,7 @@ interface OverviewProps {
 }
 
 export const Overview = ({ items }: OverviewProps) => (
-  <div className="my-24 gap-16 sm:grid sm:grid-cols-12">
+  <div className="my-12 gap-16 sm:my-24 sm:grid sm:grid-cols-12">
     <div className="hidden sm:col-span-4 sm:block">
       <ul className="sticky top-36 space-y-4 md:space-y-6">
         {items.map(({ title, subtitle }) => (

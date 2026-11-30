@@ -12,7 +12,7 @@ export const LandingCTA = ({ introId }: { introId: string }) => {
   };
 
   return (
-    <div className="flex items-center justify-center space-x-3 pt-16 text-white">
+    <div className="flex items-center justify-center space-x-3 pt-10 text-white sm:pt-16">
       <Button onClick={scrollTo} shadow size="lg">
         About<span className="hidden sm:inline">&nbsp;the club</span>
       </Button>

@@ -109,7 +109,7 @@ const OfficerDescription = ({
   description: string;
 }) => (
   <Popover.Root>
-    <Popover.Trigger className="absolute right-2 bottom-2 text-blue-500 transition-colors hover:text-gray-700">
+    <Popover.Trigger className="absolute right-2 bottom-2 -m-2 p-2 text-blue-500 transition-colors hover:text-gray-700">
       <IconHelpCircle
         aria-hidden
         className="fill-white"
@@ -131,7 +131,7 @@ const OfficerDescription = ({
           <div className="h-full w-full overflow-y-auto text-sm font-medium text-black">
             <p>{description}</p>
           </div>
-          <Popover.Close className="absolute right-2 bottom-2 text-gray-500 transition-colors hover:text-gray-700">
+          <Popover.Close className="absolute right-2 bottom-2 -m-2 p-2 text-gray-500 transition-colors hover:text-gray-700">
             <IconCircleX aria-hidden size="1em" stroke="0.15em" />
             <span className="sr-only">Hide description</span>
           </Popover.Close>

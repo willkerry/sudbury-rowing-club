@@ -19,6 +19,7 @@ export const LandingHeroImage = ({
     height={992 / imageAspectRatio}
     placeholder="blur"
     priority
+    sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
     width={992}
   />
 );

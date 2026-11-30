@@ -118,7 +118,7 @@ const Join = async () => {
           label="Join as an experienced rower"
           title="Have you rowed before?"
         />
-        <div className="mb-20 grid gap-12 md:grid-cols-2">
+        <div className="mb-12 grid gap-12 sm:mb-20 md:grid-cols-2">
           <div className="prose">
             <p className="lead">
               If you’ve rowed before, you can join the club immediately.
@@ -150,21 +150,21 @@ const Join = async () => {
         </div>
       </Container>
 
-      <Container className="my-40 flex items-center">
+      <Container className="my-16 flex items-center sm:my-40">
         <div className="grow border-t border-gray-300" />
         <div className="mb-px px-4 text-lg leading-none font-medium">or</div>
         <div className="grow border-t border-gray-300" />
       </Container>
 
       {/* About the L2R course */}
-      <div className="my-24" id={learnToRowId}>
+      <div className="my-12 sm:my-24" id={learnToRowId}>
         <Container>
           <SectionHeading
             label="Learn to row with us"
             title="Getting started in rowing couldn’t be easier"
           />
 
-          <div className="mb-20 grid gap-12 md:grid-cols-2">
+          <div className="mb-12 grid gap-12 sm:mb-20 md:grid-cols-2">
             <div className="prose">
               <p className="lead">
                 Our Learn to Row programme starts with a taster session. After

@@ -15,7 +15,7 @@ type Props = {
 export const FooterColumn = ({ heading, data }: Props) => (
   <div>
     <h3 className="text-sm font-medium text-gray-900">{heading}</h3>
-    <ul className="mt-4 space-y-3">
+    <ul className="mt-2.5">
       {data.map((item) => {
         const Arrow =
           item.target === "_blank" ? IconArrowUpRight : IconArrowRight;
@@ -23,7 +23,7 @@ export const FooterColumn = ({ heading, data }: Props) => (
         return (
           <li key={item.href}>
             <Link
-              className="group inline-flex items-center gap-1 text-sm text-gray-600 transition-colors duration-150 hover:text-gray-900"
+              className="group inline-flex items-center gap-1 py-1.5 text-sm text-gray-600 transition-colors duration-150 hover:text-gray-900"
               href={item.href}
               target={item.target}
             >
