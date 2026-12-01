@@ -9,10 +9,9 @@ import { analytics } from "@/lib/analytics";
 
 type ErrorProps = {
   error: Error & { digest?: string };
-  reset: () => void;
 };
 
-export default function SafetyError({ error, reset }: ErrorProps) {
+export default function SafetyError({ error }: ErrorProps) {
   useEffect(() => {
     analytics.captureException(error);
   }, [error]);
@@ -21,8 +20,8 @@ export default function SafetyError({ error, reset }: ErrorProps) {
     <Center className="my-40 flex-col gap-6">
       <ErrorMessage error={error} label={error.name} />
 
-      <Button icon={<IconRotate />} onClick={reset} variant="secondary">
-        Try again
+      <Button asChild icon={<IconRotate />} variant="secondary">
+        <a href="/reload">Reload the page</a>
       </Button>
     </Center>
   );

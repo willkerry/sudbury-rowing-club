@@ -10,7 +10,6 @@ import { analytics } from "@/lib/analytics";
 
 type ErrorProps = {
   error: Error & { digest?: string };
-  reset: () => void;
 };
 
 /**
@@ -18,7 +17,7 @@ type ErrorProps = {
  * from `layout.tsx` or `providers.tsx` is mounted here, so this must render its
  * own document.
  */
-export default function GlobalError({ error, reset }: ErrorProps) {
+export default function GlobalError({ error }: ErrorProps) {
   useEffect(() => {
     analytics.captureException(error);
   }, [error]);
@@ -30,13 +29,13 @@ export default function GlobalError({ error, reset }: ErrorProps) {
           <h1>Something went wrong.</h1>
 
           <p>
-            The site could not be displayed. You can try again, or return to the
-            homepage.
+            The site could not be displayed. Reloading the page clears the files
+            your browser has saved for this site, which often fixes the problem.
           </p>
 
           <div className="flex flex-col gap-4">
-            <Button icon={<IconRotate />} onClick={reset} variant="secondary">
-              Try again
+            <Button asChild icon={<IconRotate />} variant="secondary">
+              <a href="/reload">Reload the page</a>
             </Button>
             <Button asChild icon={<IconHome />} variant="secondary">
               <a href="/">Return to the homepage</a>

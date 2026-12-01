@@ -15,10 +15,9 @@ import { WhenDev } from "@/lib/environment";
 
 type ErrorProps = {
   error: Error & { digest?: string };
-  reset: () => void;
 };
 
-export default function RootError({ error, reset }: ErrorProps) {
+export default function RootError({ error }: ErrorProps) {
   useEffect(() => {
     analytics.captureException(error);
   }, [error]);
@@ -40,8 +39,8 @@ export default function RootError({ error, reset }: ErrorProps) {
       <Container className="prose mt-12 max-w-prose">
         <div className="flex flex-col gap-4">
           <SiteSearch />
-          <Button icon={<IconRotate />} onClick={reset} variant="secondary">
-            Try again
+          <Button asChild icon={<IconRotate />} variant="secondary">
+            <a href="/reload">Reload the page</a>
           </Button>
           <Button asChild icon={<IconHome />} variant="secondary">
             <Link href="/">Return to the homepage</Link>
