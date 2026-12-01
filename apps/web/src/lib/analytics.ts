@@ -31,18 +31,24 @@ export const loadAnalytics = () => {
   loading = true;
 
   whenIdle(async () => {
-    const { default: posthog } = await import("posthog-js");
+    try {
+      const { default: posthog } = await import("posthog-js");
 
-    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "", {
-      __add_tracing_headers: [HOSTNAME],
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-      disable_session_recording:
-        !window.matchMedia("(min-width: 768px)").matches,
-      persistence: "localStorage",
-      person_profiles: "identified_only",
-    });
+      posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "", {
+        __add_tracing_headers: [HOSTNAME],
+        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+        disable_session_recording:
+          !window.matchMedia("(min-width: 768px)").matches,
+        persistence: "localStorage",
+        person_profiles: "identified_only",
+      });
 
-    client = posthog;
-    for (const call of queue.splice(0)) call(posthog);
+      client = posthog;
+      for (const call of queue.splice(0)) call(posthog);
+    } catch (error) {
+      // Blockers can stop the chunk loading; analytics must never break the page
+      console.error("[analytics] Failed to load PostHog", error);
+      queue.length = 0;
+    }
   });
 };
