@@ -168,9 +168,9 @@ const Join = async () => {
             <div className="prose">
               <p className="lead">
                 Our Learn to Row programme starts with a taster session. After
-                that, you can apply for a place on a course – four sessions of
-                about three hours each – where you’ll learn the basics of
-                sculling (rowing with an oar in each hand).
+                that, you can apply for a place on a course – six weekly
+                sessions – where you’ll learn the basics of sculling (rowing
+                with an oar in each hand).
               </p>
               <p>
                 We run the Learn to Row programme in groups throughout the year.
