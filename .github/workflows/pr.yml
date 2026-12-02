@@ -20,7 +20,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Check title
-        uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v6.1.2
+        uses: amannn/action-semantic-pull-request@c5e23b7e584519ee15caa684cf60d056aa9f035f # v6.1.3
         id: lint
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -90,7 +90,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Review dependency changes
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           comment-summary-in-pr:
             ${{ github.actor == 'dependabot[bot]' && 'never' || 'on-failure' }}
