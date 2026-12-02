@@ -1,49 +1,29 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { CtaCardButton, ctaCardClassName } from "./cta";
 
-const L2RCallToActionText = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => (
-  <span className={cn("font-medium opacity-90", className)}>{children}</span>
-);
-
-const L2RCallToActionSection = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => (
-  <div
-    className={cn(
-      "flex items-center justify-between gap-4 rounded-sm border p-6",
-      className,
-    )}
-  >
-    {children}
-  </div>
+const rowClassName = cn(
+  ctaCardClassName,
+  "flex-wrap items-center justify-between gap-4 p-6 font-medium text-gray-800",
 );
 
 export const L2RCallToAction = () => (
-  <div className="my-20 grid gap-6 text-gray-700 sm:my-36 sm:gap-12 md:grid-cols-2">
-    <L2RCallToActionSection className="border-green-200 bg-green-50">
-      <L2RCallToActionText>Send your application form now</L2RCallToActionText>
-      <Button asChild variant="success">
-        <Link href="/join/apply">Apply</Link>
-      </Button>
-    </L2RCallToActionSection>
-    <L2RCallToActionSection className="bg-gray-50">
-      <L2RCallToActionText>
-        Contact the Learn to Row coordinator
-      </L2RCallToActionText>
-      <Button asChild>
-        <Link href="./contact?q=l2r,captain">Contact</Link>
-      </Button>
-    </L2RCallToActionSection>
+  <div className="my-20 grid gap-6 sm:my-36 md:grid-cols-2">
+    <Link
+      className={cn(rowClassName, "bg-green-50 hover:bg-green-100")}
+      href="/join/apply"
+    >
+      Send your application form now
+      <CtaCardButton arrow="right" variant="success">
+        Apply
+      </CtaCardButton>
+    </Link>
+    <Link
+      className={cn(rowClassName, "bg-gray-50 hover:bg-gray-100")}
+      href={{ pathname: "/contact", query: { q: "l2r,captain" } }}
+    >
+      Contact the Learn to Row coordinator
+      <CtaCardButton arrow="right">Contact</CtaCardButton>
+    </Link>
   </div>
 );
