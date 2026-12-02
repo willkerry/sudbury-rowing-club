@@ -52,18 +52,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      actions: read
       contents: read
-    outputs:
-      base: ${{ steps.changes.outputs.base }}
-      web: ${{ steps.changes.outputs.web }}
     steps:
-      # Full history, without blobs, so turbo can diff against the last good deploy.
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
-          filter: blob:none
           persist-credentials: false
           submodules: recursive
 
@@ -85,7 +78,10 @@ jobs:
           restore-keys: |
             turbo-${{ runner.os }}-${{ hashFiles('.nvmrc') }}-
 
+      # A pull request or a local install has already checked the lockfile.
       - name: Install dependencies
+        env:
+          pnpm_config_trust_lockfile: ${{ github.event_name != 'pull_request' }}
         run: pnpm install --frozen-lockfile
 
       # Stops each package's Vitest writing its own summary.
@@ -142,11 +138,41 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      # Keeps only this run's outputs, so the saved cache doesn't grow run on run.
+      - name: Prune Turbo cache
+        if: ${{ !cancelled() && hashFiles('.turbo/runs/*.json') != '' }}
+        run: |
+          jq -r '.tasks[].hash' .turbo/runs/*.json | sort -u > "$RUNNER_TEMP/hashes.txt"
+          for file in .turbo/cache/*; do
+            name=$(basename "$file")
+            grep -qxF "${name%%[-.]*}" "$RUNNER_TEMP/hashes.txt" || rm "$file"
+          done
+
+  changes:
+    name: Find changes since the last good deploy
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      base: ${{ steps.changes.outputs.base }}
+      web: ${{ steps.changes.outputs.web }}
+    steps:
+      # Full history, without blobs, so turbo can diff against the last good deploy.
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
       # Diffs against the last fully green master run, so the next push retries a
       # failed deploy. With no base (a manual run, or none found), everything deploys.
-      - name: Find changes since the last good deploy
+      # npx skips setting up Node and pnpm, which turbo ls doesn't need.
+      - name: Find changes
         id: changes
-        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -159,33 +185,25 @@ jobs:
 
           web=true
           if [ -n "$base" ]; then
-            web=$(TURBO_SCM_BASE="$base" node_modules/.bin/turbo ls --affected \
+            turbo=$(yq '.importers.".".dependencies.turbo.version' pnpm-lock.yaml)
+            web=$(TURBO_SCM_BASE="$base" npx --yes "turbo@$turbo" ls --affected \
               --filter=@sudburyrc/web --output=json | jq '.packages.count > 0')
           fi
 
           echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "web=$web" >> "$GITHUB_OUTPUT"
 
-      # Keeps only this run's outputs, so the saved cache doesn't grow run on run.
-      - name: Prune Turbo cache
-        if: ${{ !cancelled() && hashFiles('.turbo/runs/*.json') != '' }}
-        run: |
-          jq -r '.tasks[].hash' .turbo/runs/*.json | sort -u > "$RUNNER_TEMP/hashes.txt"
-          for file in .turbo/cache/*; do
-            name=$(basename "$file")
-            grep -qxF "${name%%[-.]*}" "$RUNNER_TEMP/hashes.txt" || rm "$file"
-          done
-
   web:
     name: Deploy web
     # Previews for same-repo PRs (Dependabot and forks get no token); production
-    # from master when web changed since the last good deploy.
-    needs: verify
+    # from master when web changed since the last good deploy. Builds alongside
+    # verify, and production waits for it to pass before deploying.
+    needs: changes
     if: >-
-      ${{ (github.event_name == 'pull_request' &&
+      ${{ !cancelled() && ((github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.actor != 'dependabot[bot]') || (github.ref == 'refs/heads/master' &&
-      needs.verify.outputs.web == 'true') }}
+      needs.changes.outputs.web == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -232,7 +250,10 @@ jobs:
           restore-keys: |
             turbo-${{ runner.os }}-${{ hashFiles('.nvmrc') }}-
 
+      # Previews deploy before verify finishes, so only master trusts the lockfile.
       - name: Install dependencies
+        env:
+          pnpm_config_trust_lockfile: ${{ github.event_name != 'pull_request' }}
         run: pnpm install --frozen-lockfile
 
       - name: Build
@@ -286,6 +307,12 @@ jobs:
             --name "pr-$PR_NUMBER" \
             --message "PR #$PR_NUMBER @ ${SHA::7}" \
             --tag "${SHA::7}"
+
+      - name: Wait for verify
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/wait-for-job.ts "Lint, build, type-check and test"
 
       - name: Apply D1 migrations
         if: github.event_name != 'pull_request'
@@ -384,11 +411,12 @@ jobs:
 
   apps:
     name: Deploy og, cms and results
-    needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: changes
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      actions: read
       contents: read
     concurrency:
       group: deploy-apps
@@ -397,7 +425,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
-      TURBO_SCM_BASE: ${{ needs.verify.outputs.base }}
+      TURBO_SCM_BASE: ${{ needs.changes.outputs.base }}
       WRANGLER_SEND_METRICS: "false"
     steps:
       - name: Check out
@@ -426,16 +454,26 @@ jobs:
             turbo-${{ runner.os }}-${{ hashFiles('.nvmrc') }}-
 
       - name: Install dependencies
+        env:
+          pnpm_config_trust_lockfile: true
         run: pnpm install --frozen-lockfile
+
+      # Builds alongside verify; the deploy then reuses these builds from turbo's cache.
+      - name: Build changed apps
+        run:
+          pnpm turbo run build --filter='!@sudburyrc/web'
+          ${TURBO_SCM_BASE:+--affected}
+
+      - name: Wait for verify
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/wait-for-job.ts "Lint, build, type-check and test"
 
       # Runs each changed app's own `deploy` script; web deploys in its own job.
       - name: Deploy changed apps
-        run: |
-          if [ -n "$TURBO_SCM_BASE" ]; then
-            pnpm turbo run deploy --filter='!@sudburyrc/web' --affected --summarize
-          else
-            pnpm turbo run deploy --filter='!@sudburyrc/web' --summarize
-          fi
+        run:
+          pnpm turbo run deploy --filter='!@sudburyrc/web'
+          ${TURBO_SCM_BASE:+--affected} --summarize
 
       - name: Deploy report
         if: ${{ !cancelled() }}
