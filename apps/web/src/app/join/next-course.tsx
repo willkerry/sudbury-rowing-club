@@ -7,7 +7,7 @@ export const NextCourse = () => (
     <AlertDescription>
       <ul className="my-2 list-disc space-y-1 pl-5">
         <li>
-          <strong>Taster session:</strong> Saturday 30 January 2027, 11am–1pm
+          <strong>Taster session:</strong> Saturday 30 January 2027, 11am–2pm
         </li>
         <li>
           <strong>Course:</strong> six weekly sessions, Saturday 6 February to

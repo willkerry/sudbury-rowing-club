@@ -37,7 +37,7 @@ export const SOCIALS: Record<
 > = {
   facebook: {
     handle: "@sudburyrowing",
-    href: "https://www.facebook.com/profile.php?id=61561414559766",
+    href: "https://www.facebook.com/sudburyrowing",
     name: "Facebook",
   },
   instagram: {
