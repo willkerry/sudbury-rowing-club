@@ -46,11 +46,11 @@ const OfficerPhotograph = ({
 };
 
 const OfficerPhotographOrPlaceholder = ({
-  officer: { image, vacant, name },
+  officer: { image, name },
 }: {
   officer: Governance["officers"][0];
 }) => {
-  if (vacant) {
+  if (!name) {
     return (
       <div className="uppercase font-bold tracking-widest text-gray-400">
         TBA
@@ -59,20 +59,18 @@ const OfficerPhotographOrPlaceholder = ({
   }
 
   if (image) {
-    return (
-      <OfficerPhotograph id={image._id} lqip={image.lqip} name={name || ""} />
-    );
+    return <OfficerPhotograph id={image._id} lqip={image.lqip} name={name} />;
   }
 
   return <Crest className="w-12 text-gray-400" />;
 };
 
 const OfficerNameOrPlaceholder = ({
-  officer: { _id, name, role, vacant, hasEmail },
+  officer: { _id, name, hasEmail },
 }: {
   officer: Governance["officers"][0];
 }) => {
-  if (vacant) {
+  if (!name) {
     return <span>&nbsp;</span>;
   }
 
@@ -84,10 +82,10 @@ const OfficerNameOrPlaceholder = ({
           pathname: "contact",
           query: { to: _id },
         }}
-        title={`Contact ${name ?? role}`}
+        title={`Contact ${name}`}
       >
-        {name ?? "Contact"}
-        <span className="sr-only">(Contact {name ?? role})</span>
+        {name}
+        <span className="sr-only">(Contact {name})</span>
         <IconMessageCircle
           aria-hidden
           className="text-blue-500 transition group-hover:text-gray-600"
@@ -98,7 +96,7 @@ const OfficerNameOrPlaceholder = ({
     );
   }
 
-  return <span>{name || "\u00a0"}</span>;
+  return <span>{name}</span>;
 };
 
 const OfficerDescription = ({

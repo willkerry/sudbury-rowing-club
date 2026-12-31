@@ -5,7 +5,7 @@ import { z } from "zod";
 const GetOfficerSchema = z.object({
   _id: z.string(),
   email: z.email(),
-  name: z.string().nullable(),
+  name: z.string(),
   role: z.string(),
 });
 
@@ -15,12 +15,12 @@ export const getOfficer = async (id: string) => {
   }
   const data = await sanityClient.fetch(
     groq`
-          *[_id == $id && _type == "officers" && !(_id in path("drafts.**")) && vacant != true && defined(email)]{
+          *[_id == $id && _type == "officers" && !(_id in path("drafts.**")) && defined(email)]{
             _id,
             "name": ${OCCUPANT_NAMES},
             email,
             role
-          }[0]
+          }[defined(name)][0]
         `,
     { id },
   );

@@ -23,6 +23,8 @@ const Officers = defineType({
     }),
 
     defineField({
+      description:
+        "Leave this empty if the role is vacant. The website will show “TBA”.",
       name: "occupants",
       title: "Occupants",
       type: "array",
@@ -34,11 +36,6 @@ const Officers = defineType({
       ],
     }),
 
-    defineField({
-      name: "vacant",
-      title: "Is this position vacant?",
-      type: "boolean",
-    }),
     defineField({
       name: "description",
       rows: 2,
@@ -52,22 +49,17 @@ const Officers = defineType({
 
   preview: {
     prepare(selection) {
-      const { title, first0, surname0, first1, surname1, media, vacant } =
-        selection;
+      const { title, first0, surname0, first1, surname1, media } = selection;
 
-      const makeSubtitle = () => {
-        if (vacant) return "Vacant";
-
-        return [
-          first0 && `${first0} ${surname0}`,
-          first1 && `${first1} ${surname1}`,
-        ]
-          .filter(Boolean)
-          .join(" and ");
-      };
+      const names = [
+        first0 && `${first0} ${surname0}`,
+        first1 && `${first1} ${surname1}`,
+      ]
+        .filter(Boolean)
+        .join(" and ");
 
       return {
-        subtitle: makeSubtitle(),
+        subtitle: names || "Vacant",
         title: title,
         media,
       };
@@ -79,7 +71,6 @@ const Officers = defineType({
       surname0: "occupants.0.surname",
       surname1: "occupants.1.surname",
       title: "role",
-      vacant: "vacant",
     },
   },
 });

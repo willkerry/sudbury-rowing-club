@@ -157,8 +157,7 @@ export const commsRouter = router({
         });
       }
 
-      const { email: toEmail, role: toRole } = officer;
-      const toName = officer.name ?? toRole;
+      const { email: toEmail, name: toName, role: toRole } = officer;
       const sanitizedMessage = filterXSS(input.message, {
         stripIgnoreTagBody: ["script", "style"],
       });

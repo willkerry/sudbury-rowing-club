@@ -60,7 +60,7 @@ export const ContactForm = ({ disabled, contacts, initialValues }: Props) => {
   );
 
   const optionArray = contacts.map((contact) => ({
-    label: contact.name ? `${contact.role} (${contact.name})` : contact.role,
+    label: `${contact.role} (${contact.name})`,
     value: contact._id,
   }));
 

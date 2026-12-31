@@ -2,7 +2,6 @@ export type Officer = {
   _id: string;
   name?: string;
   role: string;
-  vacant?: boolean;
   description?: string;
   hasEmail?: boolean;
   image?: {

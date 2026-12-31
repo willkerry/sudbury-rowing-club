@@ -3,13 +3,13 @@ import { z } from "zod";
 import { sanityClient } from "../sanity/client";
 import { OCCUPANT_NAMES } from "./officer-fragments";
 
-const query = groq`*[_type == "officers" && !(_id in path("drafts.**")) && vacant != true && defined(email)] | order(orderRank){
+const query = groq`*[_type == "officers" && !(_id in path("drafts.**")) && defined(email)] | order(orderRank){
   _id,
   "name": ${OCCUPANT_NAMES},
   role,
   description,
   "avatar": (occupants[0]->image).image.asset->{ _id, url, "lqip": metadata.lqip }
-}`;
+}[defined(name)]`;
 
 const ZOfficerResponse = z.object({
   _id: z.string(),
@@ -21,7 +21,7 @@ const ZOfficerResponse = z.object({
     })
     .nullable(),
   description: z.string().optional().nullable(),
-  name: z.string().nullable(),
+  name: z.string(),
   role: z.string(),
 });
 

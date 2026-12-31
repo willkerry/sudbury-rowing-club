@@ -31,7 +31,7 @@ export const Committees = ({ committees }: Props) => (
                   {member.role}
                 </div>
                 <div className="text-xs font-medium text-gray-500">
-                  {member.name}
+                  {member.name ?? "TBA"}
                 </div>
               </li>
             ))}

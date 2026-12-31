@@ -32,7 +32,6 @@ const ZOfficer = z.object({
     .nullable(),
   name: z.string().nullable(),
   role: z.string(),
-  vacant: z.boolean(),
 });
 
 const ZCommittee = z.object({
@@ -69,7 +68,6 @@ const query = groq`{
   _id,
   "name": ${OCCUPANT_NAMES},
   role,
-  vacant,
   description,
   "hasEmail": defined(email),
   "image": occupants[0]->image.image {
