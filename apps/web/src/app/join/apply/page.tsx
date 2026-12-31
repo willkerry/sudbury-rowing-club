@@ -2,6 +2,7 @@ import type { NextPage } from "next";
 import Link from "next/link";
 import TextPage from "@/components/layouts/text-page";
 import { Loading } from "@/components/stour/loading";
+import { getContactHref } from "@/lib/contact-href";
 import { createMetadata } from "@/lib/create-metadata";
 
 export const metadata = createMetadata({
@@ -20,7 +21,7 @@ const LearnToRowApplicationForm: NextPage = () => (
     </p>
     <p className="prose-sm">
       Alternatively,{" "}
-      <Link href={{ pathname: "/contact", query: { q: "l2r,captain" } }}>
+      <Link href={getContactHref(["learnToRow", "captain"])}>
         contact the Learn to Row coordinator
       </Link>{" "}
       directly.

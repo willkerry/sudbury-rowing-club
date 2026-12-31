@@ -1,6 +1,7 @@
 import { IconCheck } from "@tabler/icons-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { getContactHref } from "@/lib/contact-href";
 import { cn } from "@/lib/utils";
 
 export const SponsorshipTiers = ({
@@ -48,7 +49,7 @@ export const SponsorshipTiers = ({
           size="xs"
           variant={i === emphasisedIndex ? "brand" : "secondary"}
         >
-          <Link href="/contact?q=sponsorship,secretary">
+          <Link href={getContactHref(["sponsorship", "secretary"])}>
             {i === emphasisedIndex ? "Sponsor a boat" : "Enquire"}
           </Link>
         </Button>

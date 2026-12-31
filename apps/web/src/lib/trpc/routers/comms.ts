@@ -157,12 +157,19 @@ export const commsRouter = router({
         });
       }
 
+      const [ccError, ccOfficer] = input.cc
+        ? await tryit(getOfficer)(input.cc)
+        : [];
+
+      if (ccError) console.error("Could not copy in officer", ccError);
+
       const { email: toEmail, name: toName, role: toRole } = officer;
       const sanitizedMessage = filterXSS(input.message, {
         stripIgnoreTagBody: ["script", "style"],
       });
 
       const createEmailResponse = await resend.emails.send({
+        cc: ccOfficer ? formatName(ccOfficer.email, ccOfficer.role) : undefined,
         from: formatName(SENDER.email, SENDER.name),
         html: await renderEmail("contactForm", {
           fromEmail: input.email,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getContactHref } from "@/lib/contact-href";
 import { cn } from "@/lib/utils";
 import { CtaCardButton, ctaCardClassName } from "./cta";
 
@@ -20,7 +21,7 @@ export const L2RCallToAction = () => (
     </Link>
     <Link
       className={cn(rowClassName, "bg-gray-50 hover:bg-gray-100")}
-      href={{ pathname: "/contact", query: { q: "l2r,captain" } }}
+      href={getContactHref(["learnToRow", "captain"])}
     >
       Contact the Learn to Row coordinator
       <CtaCardButton arrow="right">Contact</CtaCardButton>

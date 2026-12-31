@@ -66,15 +66,18 @@ export const ContactForm = ({ disabled, contacts, initialValues }: Props) => {
 
   const trackFormStarted = useTrackFormStarted("contact_form");
 
+  const defaultValues: Message = {
+    cc: initialValues.cc,
+    email: initialValues.email || "",
+    message: initialValues.message || "",
+    name: initialValues.name || "",
+    to: initialValues.to || DEFAULT_VALUE,
+    token: "",
+  };
+
   const form = useForm({
     listeners: { onBlur: trackFormStarted, onChange: trackFormStarted },
-    defaultValues: {
-      email: initialValues.email || "",
-      message: initialValues.message || "",
-      name: initialValues.name || "",
-      to: initialValues.to || DEFAULT_VALUE,
-      token: "",
-    },
+    defaultValues,
     onSubmitInvalid: ({ formApi }) => {
       const fieldErrors = Object.fromEntries(
         Object.entries(formApi.state.fieldMeta)

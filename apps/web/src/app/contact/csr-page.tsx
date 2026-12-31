@@ -17,16 +17,21 @@ const ContactPage = ({
 }: {
   officers: Awaited<ReturnType<typeof fetchOfficerNames>>;
 }) => {
-  const [{ q, ...initialValues }] = useQueryStates({
+  const [{ cc, q, to, ...initialValues }] = useQueryStates({
+    cc: parseAsString,
     email: parseAsString,
     message: parseAsString,
     name: parseAsString,
     q: parseAsArrayOf(parseAsString),
-    to: parseAsString,
+    to: parseAsArrayOf(parseAsString),
   });
 
+  const findOfficer = (id: string) => officers.find((o) => o._id === id);
+
+  const linkedRecipient = to?.map(findOfficer).find(Boolean);
+
   const { data: guessedRecipient } = useQuery({
-    enabled: !!q,
+    enabled: !!q && !linkedRecipient,
     queryKey: ["officers", q],
     staleTime: Number.POSITIVE_INFINITY,
     queryFn: () =>
@@ -39,36 +44,39 @@ const ContactPage = ({
     select: (data) => data.results.flatMap((d) => d.hits)?.[0],
   });
 
-  if (guessedRecipient) initialValues.to = guessedRecipient._id;
+  const initialRecipient = linkedRecipient ?? guessedRecipient;
 
-  const initialRecipient =
-    guessedRecipient ?? officers.find((o) => o._id === initialValues.to);
-  const initialRecipientName = initialRecipient?.name ?? initialRecipient?.role;
-
-  const recipientWasProvided = !!initialValues.to;
+  const copiedOfficer = cc ? findOfficer(cc) : undefined;
 
   return (
     <>
       <PageHeader
         prose
         title={
-          initialValues.to
-            ? `Contact ${initialRecipientName}`
+          initialRecipient
+            ? `Contact ${initialRecipient.name}`
             : "Contact a club officer"
         }
       />
       <Container className="max-w-lg pt-6 pb-12 sm:pt-12">
         <div className="mx-auto prose pb-10">
-          {recipientWasProvided ? null : (
+          {initialRecipient ? null : (
             <p>
               We’re a volunteer-run club. Selecting the right person below helps
               us get back to you faster.
             </p>
           )}
+          {copiedOfficer && (
+            <p>We’ll also send a copy to the {copiedOfficer.role}.</p>
+          )}
         </div>
         <ContactForm
           contacts={officers}
-          initialValues={removeNullValues(initialValues)}
+          initialValues={removeNullValues({
+            ...initialValues,
+            cc: copiedOfficer?._id ?? null,
+            to: initialRecipient?._id ?? null,
+          })}
         />
         <div className="prose mt-16 text-sm text-gray-500">
           Alternatively, mail{" "}

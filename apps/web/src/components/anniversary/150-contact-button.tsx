@@ -1,20 +1,15 @@
 import Link from "next/link";
 import { Button, type ButtonProps } from "@/components/ui/button";
-
-const RECIPIENT = "will";
+import { getContactHref } from "@/lib/contact-href";
 
 export const HundredAndFiftyContactButton = ({
   children,
   message,
   ...props
-}: ButtonProps & { message?: string }) => {
-  const href = `/contact?q=${encodeURIComponent(RECIPIENT)}${
-    message ? `&message=${encodeURIComponent(message)}` : ""
-  }` as const;
-
-  return (
-    <Button asChild {...props}>
-      <Link href={href}>{children || "Message us"}</Link>
-    </Button>
-  );
-};
+}: ButtonProps & { message?: string }) => (
+  <Button asChild {...props}>
+    <Link href={getContactHref(["website"], { message })}>
+      {children || "Message us"}
+    </Link>
+  </Button>
+);

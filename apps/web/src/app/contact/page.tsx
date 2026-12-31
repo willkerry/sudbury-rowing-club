@@ -13,9 +13,24 @@ export const metadata = createMetadata({
 const fetchOfficersAndUpdateSearchIndex = async () => {
   const officers = await fetchOfficerNames();
 
-  await getServerClient().replaceAllObjects({
+  const algolia = getServerClient();
+
+  await algolia.setSettings({
     indexName: OFFICERS_INDEX_NAME,
-    objects: officers.map((o) => ({ ...o, objectID: o._id })),
+    indexSettings: {
+      // Unordered, so "captain" ranks Captain above Vice-Captain on exactness.
+      searchableAttributes: [
+        "unordered(role)",
+        "unordered(name)",
+        "unordered(description)",
+      ],
+      customRanking: ["asc(order)"],
+    },
+  });
+
+  await algolia.replaceAllObjects({
+    indexName: OFFICERS_INDEX_NAME,
+    objects: officers.map((o, order) => ({ ...o, objectID: o._id, order })),
   });
 
   return officers;

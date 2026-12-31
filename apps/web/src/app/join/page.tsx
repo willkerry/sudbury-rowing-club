@@ -15,6 +15,7 @@ import { Label } from "@/components/stour/label";
 import { Link } from "@/components/stour/link";
 import { Button } from "@/components/ui/button";
 import { l2rStages, overview } from "@/data/join/";
+import { getContactHref } from "@/lib/contact-href";
 import { createMetadata } from "@/lib/create-metadata";
 import { scrapeRatesTable } from "@/lib/scrapeRatesTable";
 import { NextCourse } from "./next-course";
@@ -143,7 +144,11 @@ const Join = async () => {
                 Contact the club captain
               </div>
               <Button asChild size="lg">
-                <NextLink href="./contact?q=captain">Contact</NextLink>
+                <NextLink
+                  href={getContactHref(["captain"], { cc: "secretary" })}
+                >
+                  Contact
+                </NextLink>
               </Button>
             </div>
           </div>

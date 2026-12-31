@@ -13,6 +13,7 @@ import NextLink from "next/link";
 import { useRef } from "react";
 import { Link } from "@/components/stour/link";
 import { useSanityImageProps } from "@/hooks/useSanityImageProps";
+import { getContactHref } from "@/lib/contact-href";
 import { Description } from "./description";
 import { GovGrid } from "./gov-grid";
 import { SectionTitle } from "./section-title";
@@ -178,7 +179,10 @@ export const Officers = ({ officers }: Props) => (
       purposes only. Please refer to the{" "}
       <Link href="/governance/constitution">constitution</Link> for accurate
       details. If you wish to enquire about a vacant position, please{" "}
-      <Link href="/contact?q=secretary">contact the club secretary</Link>.
+      <Link href={getContactHref(["secretary"])}>
+        contact the club secretary
+      </Link>
+      .
     </p>
   </section>
 );

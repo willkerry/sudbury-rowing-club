@@ -5,6 +5,7 @@ import { Container } from "@/components/layouts/container";
 import { Label } from "@/components/stour/label";
 import { Button } from "@/components/ui/button";
 import { ScrollLink } from "@/components/utils/scroll-link";
+import { getContactHref } from "@/lib/contact-href";
 
 export const SponsorshipHero = ({
   title,
@@ -36,7 +37,9 @@ export const SponsorshipHero = ({
         </Button>
       </ScrollLink>
       <Button asChild size="lg">
-        <Link href="/contact?q=sponsorship,secretary">Enquire now</Link>
+        <Link href={getContactHref(["sponsorship", "secretary"])}>
+          Enquire now
+        </Link>
       </Button>
     </div>
 

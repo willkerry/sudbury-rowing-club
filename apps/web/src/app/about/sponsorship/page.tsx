@@ -5,6 +5,7 @@ import { SponsorshipHero } from "@/components/sponsorship/sponsorship-hero";
 import { SponsorshipTiers } from "@/components/sponsorship/sponsorship-tiers";
 import { Hero } from "@/components/stour/hero";
 import { Button } from "@/components/ui/button";
+import { getContactHref } from "@/lib/contact-href";
 import { createMetadata } from "@/lib/create-metadata";
 
 const TITLE = "Sponsorship";
@@ -153,7 +154,9 @@ const SponsorshipPage = async () => {
           </p>
         </div>
         <Button asChild size="lg">
-          <Link href="/contact?q=sponsorship,chair">Contact us</Link>
+          <Link href={getContactHref(["sponsorship", "chair"])}>
+            Contact us
+          </Link>
         </Button>
       </Container>
     </>

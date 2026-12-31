@@ -15,6 +15,8 @@ const MessageMessageSchema = z.string().trim().min(1, "Provide a message");
 const MessageTokenSchema = z.string().trim();
 
 export const MessageSchema = z.object({
+  /** ID of a second officer to copy in. */
+  cc: z.string().optional(),
   email: MessageEmailSchema,
   message: MessageMessageSchema,
   name: MessageNameSchema,
