@@ -66,9 +66,6 @@ const ContactPage = ({
               us get back to you faster.
             </p>
           )}
-          {copiedOfficer && (
-            <p>We’ll also send a copy to the {copiedOfficer.role}.</p>
-          )}
         </div>
         <ContactForm
           contacts={officers}

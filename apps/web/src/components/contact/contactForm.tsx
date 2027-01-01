@@ -189,6 +189,7 @@ export const ContactForm = ({ disabled, contacts, initialValues }: Props) => {
       >
         {([to, name, email]) => (
           <FromAndTo
+            cc={contacts.find((o) => o._id === initialValues.cc)}
             from={{
               name,
               email: email || "Placeholder",
